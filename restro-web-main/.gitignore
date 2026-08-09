@@ -1,0 +1,5 @@
+# Env files
+shiv-shankar-food/.env
+shiv-shankar-food/server/.env
+*.env
+.env

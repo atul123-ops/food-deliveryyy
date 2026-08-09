@@ -1,0 +1,133 @@
+{
+  "greeting": {
+    "keywords": ["hello", "hi", "hey", "namaste", "hola", "good morning", "good afternoon", "good evening", "start"],
+    "message": "Namaste! 🙏 Welcome to **Shiv Shankar Chinese Food**!\n\nI can help you with our menu, delivery info, location, timings, and more. What would you like to know?",
+    "quickReplies": ["🍜 Menu", "🥣 Soups", "🍛 Main Course", "� Delivery", "�📍 Location", "📞 Contact"]
+  },
+  "menu": {
+    "keywords": ["menu", "food", "dish", "dishes", "eat", "what do you have", "what do you serve", "items", "options", "full menu", "all items"],
+    "message": "__DYNAMIC_MENU__",
+    "quickReplies": ["🥣 Soups", "🥟 Starters", "🍛 Main Course", "🍜 Noodles & Rice", "🍮 Desserts", "🥤 Beverages"]
+  },
+  "soups": {
+    "keywords": ["soup", "soups", "hot sour", "sweet corn", "manchow", "tom yum", "broth"],
+    "message": "__DYNAMIC_CATEGORY:soups__",
+    "quickReplies": ["🥟 Starters", "🍜 Menu", "🛒 Order Now"]
+  },
+  "starters": {
+    "keywords": ["starter", "starters", "appetizer", "appetisers", "snack", "snacks", "chilli paneer", "spring roll", "manchurian", "dragon chicken", "crispy corn", "prawn tempura", "finger food"],
+    "message": "__DYNAMIC_CATEGORY:starters__",
+    "quickReplies": ["🍛 Main Course", "🍜 Noodles & Rice", "🛒 Order Now"]
+  },
+  "mains": {
+    "keywords": ["main", "mains", "main course", "paneer schezwan", "kung pao", "butter garlic", "black bean", "tofu", "gravy", "curry"],
+    "message": "__DYNAMIC_CATEGORY:mains__",
+    "quickReplies": ["🍜 Noodles & Rice", "🥟 Starters", "🛒 Order Now"]
+  },
+  "noodles": {
+    "keywords": ["noodle", "noodles", "fried rice", "hakka", "schezwan", "triple schezwan", "egg fried", "steamed rice", "rice", "chowmein", "chow mein"],
+    "message": "__DYNAMIC_CATEGORY:noodles__",
+    "quickReplies": ["🍛 Main Course", "🍮 Desserts", "🛒 Order Now"]
+  },
+  "desserts": {
+    "keywords": ["dessert", "desserts", "sweet", "pudding", "mango pudding", "toffee apple", "ice cream", "date pancake", "after meal"],
+    "message": "__DYNAMIC_CATEGORY:desserts__",
+    "quickReplies": ["🥤 Beverages", "🍜 Menu", "🛒 Order Now"]
+  },
+  "beverages": {
+    "keywords": ["beverage", "beverages", "drink", "drinks", "juice", "lassi", "coffee", "water", "lime soda", "mango lassi", "cold coffee", "thirsty"],
+    "message": "__DYNAMIC_CATEGORY:beverages__",
+    "quickReplies": ["🍮 Desserts", "🍜 Menu", "🛒 Order Now"]
+  },
+  "delivery": {
+    "keywords": ["delivery", "deliver", "home delivery", "delivery charge", "delivery fee", "delivery time", "how long", "how fast", "free delivery", "shipping"],
+    "message": "🚚 **Delivery Information:**\n\n• **Area:** Within 5 km of our restaurant\n• **Time:** 30–45 minutes\n• **Free delivery** on orders above ₹499\n• **Delivery fee:** ₹40 for orders below ₹499\n\nYou can also choose **Takeaway** or **Dine-In** at checkout!",
+    "quickReplies": ["📍 Location", "⏰ Opening Hours", "🛒 Order Now"],
+    "actions": [
+      { "label": "🍜 View Full Menu", "url": "/menu" },
+      { "label": "🛒 Order Now", "url": "/menu" }
+    ]
+  },
+  "hours": {
+    "keywords": ["hour", "hours", "open", "opening", "timing", "timings", "close", "closing", "when", "schedule", "available", "working hours"],
+    "message": "⏰ **Opening Hours:**\n\n🗓️ **Every day** — 11:00 AM to 11:00 PM\n\nWe're open 7 days a week, including public holidays!\n\n📞 For reservations or bulk orders, call us at **+91 98765 43210**.",
+    "quickReplies": ["📍 Location", "🚚 Delivery", "📞 Contact"],
+    "actions": [
+      { "label": "📞 Call Restaurant", "url": "tel:+919876543210" }
+    ]
+  },
+  "location": {
+    "keywords": ["location", "address", "where", "find", "directions", "map", "place", "situated", "hinjawadi", "wakad", "pune", "navigate"],
+    "message": "📍 **Our Location:**\n\n**Shiv Shankar Chinese Food**\nHinjawadi Chowk, Wakad Road,\nHinjawadi, Pune – 411057\n\n🗺️ Easy to find near the Hinjawadi tech park!\n\n📞 **+91 98765 43210**\n📧 contact@shivshankarfood.com",
+    "quickReplies": ["⏰ Opening Hours", "🚚 Delivery", "📞 Contact"],
+    "actions": [
+      { "label": "📍 Open Google Maps", "url": "https://maps.google.com/?q=Hinjawadi+Chowk+Wakad+Road+Pune" },
+      { "label": "📞 Call Restaurant", "url": "tel:+919876543210" }
+    ]
+  },
+  "contact": {
+    "keywords": ["contact", "phone", "call", "number", "email", "reach", "whatsapp", "support"],
+    "message": "📞 **Contact Us:**\n\n• **Phone / WhatsApp:** +91 98765 43210\n• **Email:** contact@shivshankarfood.com\n• **Address:** Hinjawadi Chowk, Wakad Road, Pune – 411057\n\nWe're available **11 AM – 11 PM** every day. Don't hesitate to reach out! 🙏",
+    "quickReplies": ["📍 Location", "⏰ Opening Hours", "🚚 Delivery"],
+    "actions": [
+      { "label": "📞 Call Restaurant", "url": "tel:+919876543210" },
+      { "label": "💬 WhatsApp Us", "url": "https://wa.me/919876543210?text=Hi! I'd like to know more." }
+    ]
+  },
+  "reservation": {
+    "keywords": ["reservation", "reserve", "book", "booking", "table", "dine in", "dine-in", "seat", "party", "group"],
+    "message": "🍽️ **Reservations & Dine-In:**\n\nWe welcome walk-ins and reservations!\n\n• **For groups of 6+**, please call ahead to reserve a table.\n• **Phone:** +91 98765 43210\n• **Hours:** 11 AM – 11 PM daily\n\nYou can also select **Dine-In** as your order type when ordering online.",
+    "quickReplies": ["📞 Contact", "⏰ Opening Hours", "📍 Location"],
+    "actions": [
+      { "label": "📅 Reserve a Table", "url": "tel:+919876543210" },
+      { "label": "📞 Call Restaurant", "url": "tel:+919876543210" }
+    ]
+  },
+  "order": {
+    "keywords": ["order", "place order", "how to order", "ordering", "buy", "purchase", "checkout"],
+    "message": "🛒 **How to Order:**\n\n1. Browse our **Menu** and add items to your cart\n2. Go to **Checkout**\n3. Choose **Delivery**, **Takeaway**, or **Dine-In**\n4. Pay via **PayPal** or **UPI**\n5. Receive your order in **30–45 minutes**!\n\nYou need to be logged in to place an order.",
+    "quickReplies": ["🍜 Menu", "🚚 Delivery", "⏰ Opening Hours"],
+    "actions": [
+      { "label": "🍜 View Full Menu", "url": "/menu" }
+    ]
+  },
+  "popular": {
+    "keywords": ["popular", "best", "recommended", "favourite", "favorite", "special", "must try", "top", "bestseller", "trending"],
+    "message": "__DYNAMIC_POPULAR__",
+    "quickReplies": ["� Menu", "🛒 Order Now", "🚚 Delivery"],
+    "actions": [
+      { "label": "🍜 View Full Menu", "url": "/menu" }
+    ]
+  },
+  "veg": {
+    "keywords": ["veg", "vegetarian", "vegan", "no meat", "plant based", "paneer", "tofu", "pure veg"],
+    "message": "__DYNAMIC_VEG__",
+    "quickReplies": ["🍜 Menu", "🛒 Order Now", "🥟 Starters"],
+    "actions": [
+      { "label": "🍜 View Full Menu", "url": "/menu" }
+    ]
+  },
+  "price": {
+    "keywords": ["price", "prices", "cost", "how much", "rate", "rates", "cheap", "expensive", "affordable", "budget"],
+    "message": "__DYNAMIC_PRICE__",
+    "quickReplies": ["🍜 Menu", "🛒 Order Now", "🚚 Delivery"]
+  },
+  "payment": {
+    "keywords": ["payment", "pay", "upi", "paypal", "cash", "card", "gpay", "phonepay", "paytm", "online payment", "how to pay"],
+    "message": "💳 **Payment Options:**\n\n• **PayPal** — Secure international payments\n• **UPI** — GPay, PhonePe, Paytm, any UPI app\n• **UPI ID:** 7083885537-3@ybl\n\nAll payments are processed securely. No cash on delivery currently.",
+    "quickReplies": ["🛒 Order Now", "🚚 Delivery", "📞 Contact"]
+  },
+  "goodbye": {
+    "keywords": ["bye", "goodbye", "see you", "thanks", "thank you", "ok", "okay", "done", "that's all", "thats all", "nothing else", "cya"],
+    "message": "Thank you for visiting **Shiv Shankar Chinese Food**! 🐉\n\nWe hope to serve you soon. Have a wonderful day! 🙏\n\nFeel free to chat again anytime.",
+    "quickReplies": ["🍜 Menu", "🛒 Order Now"]
+  },
+  "fallback": {
+    "keywords": [],
+    "message": "I couldn't find that information. 😊\n\nTry asking about:\n• **Menu** — full menu & categories\n• **Soups / Starters / Mains** — specific dishes\n• **Delivery** — charges & timing\n• **Hours** — opening times\n• **Location** — address & directions\n• **Contact** — phone & WhatsApp",
+    "quickReplies": ["🍜 Menu", "🚚 Delivery", "⏰ Opening Hours", "📍 Location"],
+    "actions": [
+      { "label": "🍜 View Full Menu", "url": "/menu" }
+    ]
+  }
+}

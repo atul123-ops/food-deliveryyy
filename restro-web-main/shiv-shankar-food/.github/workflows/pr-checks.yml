@@ -1,0 +1,66 @@
+name: PR Checks
+
+on:
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  pr-validation:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      
+      - name: Check PR title format
+        run: |
+          PR_TITLE="${{ github.event.pull_request.title }}"
+          if [[ ! "$PR_TITLE" =~ ^(feat|fix|docs|style|refactor|test|chore|perf)(\(.+\))?: ]]; then
+            echo "❌ PR title must follow conventional commits format:"
+            echo "   feat: add new feature"
+            echo "   fix: bug fix"
+            echo "   docs: documentation changes"
+            echo "   style: formatting changes"
+            echo "   refactor: code refactoring"
+            echo "   test: add tests"
+            echo "   chore: maintenance tasks"
+            echo "   perf: performance improvements"
+            exit 1
+          fi
+      
+      - name: Check for merge conflicts
+        run: |
+          git fetch origin ${{ github.base_ref }}
+          if git merge-tree $(git merge-base HEAD origin/${{ github.base_ref }}) HEAD origin/${{ github.base_ref }} | grep -q '<<<<<<<'; then
+            echo "❌ Merge conflicts detected. Please resolve before merging."
+            exit 1
+          fi
+      
+      - name: Check file sizes
+        run: |
+          large_files=$(find . -type f -size +1M -not -path "*/node_modules/*" -not -path "*/.git/*" -not -path "*/dist/*")
+          if [ -n "$large_files" ]; then
+            echo "⚠️ Large files detected (>1MB):"
+            echo "$large_files"
+            echo "Consider using Git LFS or optimizing these files."
+          fi
+      
+      - name: Check for secrets
+        run: |
+          if grep -r -E "(api[_-]?key|password|secret|token|auth)" --include="*.js" --include="*.jsx" --include="*.ts" --include="*.tsx" --exclude-dir=node_modules --exclude-dir=.git . | grep -v "VITE_" | grep -v "process.env" | grep -v "import.meta.env"; then
+            echo "⚠️ Potential hardcoded secrets detected. Please review."
+            exit 1
+          fi
+      
+      - name: PR Summary
+        run: |
+          echo "## PR Validation Summary" >> $GITHUB_STEP_SUMMARY
+          echo "✅ PR title format: valid" >> $GITHUB_STEP_SUMMARY
+          echo "✅ No merge conflicts" >> $GITHUB_STEP_SUMMARY
+          echo "✅ No hardcoded secrets" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**Files changed:** ${{ github.event.pull_request.changed_files }}" >> $GITHUB_STEP_SUMMARY
+          echo "**Additions:** +${{ github.event.pull_request.additions }}" >> $GITHUB_STEP_SUMMARY
+          echo "**Deletions:** -${{ github.event.pull_request.deletions }}" >> $GITHUB_STEP_SUMMARY
